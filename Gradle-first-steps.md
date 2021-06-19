@@ -118,6 +118,16 @@ Now build and run should succeed
 ```
 $ ./gradlew build
 $ ./gradlew run
+
+.
+.
+.
+
+> Task :run
+Hello World
+
+BUILD SUCCESSFUL in 1s
+2 actionable tasks: 2 executed
 ```
 
 ## Project #2 -- Hello World! with tests

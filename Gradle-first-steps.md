@@ -57,7 +57,8 @@ plugins {
 * _This (above) is the standard project setup_
 * Now you can add package, a class, etc, etc and get going with your project...
 
-## Project #1
+## Project #1 -- Hello, World!
+
 We’re gonna do Hello World!
 
 #### First steps
@@ -76,23 +77,23 @@ public class HelloWorld {
 
 #### Build and run
 
-* On command line, under `/path/to/mybox`, lets build the project using `gradlew`
+On command line, under `/path/to/mybox`, lets build the project using `gradlew`
 ```
 $ ./gradlew build
 ```
-It should build ok
-
-* Then run
+It should build ok. Then run
 ```
 $ ./gradlew run
 ```
-It will probably fail, since gradle doesn’t know which “main” to run — there could be many starting points in the project. Likely error: 
+This will probably fail, since gradle doesn’t know which “main” to run — there could be many starting points in the project. Likely error: 
 
 ```
 Task 'run' not found in root project ‘mybox’
 ```
 
-* Lets add a plugin ‘application’ and specify the main class in build.gradle. The final build.gradle now looks like:
+#### Wiring things up properly in `build.gradle`
+
+Lets add a plugin `application` and specify the main class in `build.gradle`. The final `build.gradle` now looks like:
 ```
 // full build.gradle — updated
 plugins {
@@ -111,4 +112,8 @@ Now build and run should succeed
 $ ./gradlew build
 $ ./gradlew run
 ```
+
+## Project #2 -- Hello World! with tests
+
+Even a minimal project should have tests. We will set things up nicely with JUnit.
 

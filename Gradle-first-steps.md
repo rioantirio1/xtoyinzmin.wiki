@@ -12,40 +12,53 @@ Gradle is a build automation tool for multi-language development … Java, Pytho
 * Build large or small projects
 * Uses language Groovy
     * Uses closures (blocks of code that can be passed as variables and executed later)
+
+## References
 * Gradle: https://www.youtube.com/watch?v=ojx49J1JCd
 * Tom Gregory Tech channel: https://www.youtube.com/channel/UCxOVEOhPNXcJuyfVLhm_BfQ
 
 
-### Start - #1 Way: Command Line
+## Start - #1 Way
+From the command line
+```
 $ brew install gradle
 $ cd /to/somewhere
 $ gradle init
+```
 
+## Start - #2 Way (Preferred)
+Intellij Idea (things are then nicely set up for a noob)
+Contains built in gradle! — so don’t need to actually install gradle
 
-### Start - #2 Way (Preferred): Intellij Idea (things are then nicely set up for a noob)
-Contains built in-gradle! — so don’t need to actually install gradle
+****Here's how oyu get things going
 
-****On Intellij Idea:
+On Intellij Idea:
 
 New Project > [Check] Gradle > [Uncheck] Java
 
-* Our project will be “mybox”
-* Specify a directory location, ending with our project name “mybox” (we always start clean — this will be an empty folder in the beginning)
-    * Say /path/to/mybox
-* Provide GroupId (e.g. “my.sandbox”) <— usually company domain [dot] something
-* Provide artifactid (e.g. “mybox”) <- what you’re building
-* You get a project “mybox”
-    * which contains ‘build.gradle’ in it
-* Add some fun plugins to build.gradle:
-    * plugins { id ‘java’ }
-* Now add src / main / java directories under the project (“mybox”) folder. So you’ll have the tree:
-    * mybox > src > main > java
-* Might as well add  src / main / resources — this is where you keep other stuff, like test data
-    * mybox > src > main > resources
-* This (above) is the standard project setup
-* Now you can add package, a class, etc, etc and get going with your project
+* Our project will be `mybox`
+* Specify a directory location, ending with our project name `mybox` (we always start clean — this will be an empty folder in the beginning)
+    * Say `/path/to/mybox`
+* Provide GroupId (e.g. `my.sandbox`) <— my convention: company domain [dot] something
+* Provide artifactid (e.g. `mybox`) <- what you’re building
+* You get a project `mybox`
+    * which contains the file `build.gradle` in it
+* Add some fun plugins to `build.gradle`:
 
-Project #1
+```
+plugins { 
+   id ‘java’ 
+}
+```
+
+* Now add `src / main / java` directories under the project (`mybox`) folder. So you’ll have the tree:
+    * `mybox > src > main > java`
+* Might as well add  `src / main / resources` — this is where you keep other stuff, like test data
+    * `mybox > src > main > resources`
+* _This (above) is the standard project setup_
+* Now you can add package, a class, etc, etc and get going with your project...
+
+## Project #1
 We’re gonna do Hello World!
 
 * Add a package (“my.sandbox”) under mybox > src > main > java

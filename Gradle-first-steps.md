@@ -83,10 +83,13 @@ It should build ok
 ```
 $ ./gradlew run
 ```
-It will probably fail, since gradle doesn’t know which “main” to run — there could be many starting points in the project
-   * Error: Task 'run' not found in root project ‘mybox’
+It will probably fail, since gradle doesn’t know which “main” to run — there could be many starting points in the project. Likely error: 
 
-* Lets add a plugin ‘application’ and specify the main class in build.gradle. The final build.gradle now looks like:
+```
+Task 'run' not found in root project ‘mybox’
+```
+
+Lets add a plugin ‘application’ and specify the main class in build.gradle. The final build.gradle now looks like:
 ```
 // full build.gradle — updated
 plugins {

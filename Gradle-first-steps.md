@@ -60,6 +60,7 @@ plugins {
 ## Project #1
 We’re gonna do Hello World!
 
+#### First steps
 * Add a package (`my.sandbox`) under `mybox > src > main > java`
 * Add a class `HelloWorld` under `my.sandbox`. You should now have:
 
@@ -72,6 +73,8 @@ public class HelloWorld {
     }
 }
 ```
+
+#### Build and run
 
 * On command line, under `/path/to/mybox`, lets build the project using `gradlew`
 ```
@@ -89,7 +92,7 @@ It will probably fail, since gradle doesn’t know which “main” to run — t
 Task 'run' not found in root project ‘mybox’
 ```
 
-Lets add a plugin ‘application’ and specify the main class in build.gradle. The final build.gradle now looks like:
+* Lets add a plugin ‘application’ and specify the main class in build.gradle. The final build.gradle now looks like:
 ```
 // full build.gradle — updated
 plugins {
@@ -102,3 +105,10 @@ application {
 group 'my.sandbox'
 version '1.0-SNAPSHOT'
 ```
+Now build and run should succeed
+
+```
+$ ./gradlew build
+$ ./gradlew run
+```
+

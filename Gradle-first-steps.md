@@ -1,6 +1,5 @@
-# Using Gradle
 
-
+### Situation:
 ```
 X = Newbie
 Y = Building projects using Gradle

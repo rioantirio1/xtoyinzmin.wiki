@@ -17,8 +17,9 @@ Gradle is a build automation tool for multi-language development … Java, Pytho
 * Gradle: https://www.youtube.com/watch?v=ojx49J1JCd
 * Tom Gregory Tech channel: https://www.youtube.com/channel/UCxOVEOhPNXcJuyfVLhm_BfQ
 
+## Setting up Gradle
 
-## Start - One way 
+### Option #1 -- From the command line
 From the command line
 ```
 $ brew install gradle
@@ -26,7 +27,7 @@ $ cd /to/somewhere
 $ gradle init
 ```
 
-## Start - Another way (preferred if you are using _Intellij Idea_)
+### Option #2 (preferred) -- using _Intellij Idea_
 On Intellij Idea, things are then nicely set up for a noob
 * For one, it gradle is built-in — so don’t need to install gradle from the command line
 

@@ -60,9 +60,10 @@ plugins {
 ## Project #1
 We’re gonna do Hello World!
 
-* Add a package (“my.sandbox”) under mybox > src > main > java
-* Add a class HelloWorld under my.sandbox. You should have:
+* Add a package (`my.sandbox`) under `mybox > src > main > java`
+* Add a class `HelloWorld` under `my.sandbox`. You should now have:
 
+```
 	package my.sandbox;
 
 	public class HelloWorld {
@@ -70,15 +71,19 @@ We’re gonna do Hello World!
         	System.out.println("Hello World");
 	    }
 	}
+```
 
-* On command line, under /path/to/mybox, lets build the project using “gradlew”
-    * $ ./gradlew build
-    * It should build ok
+* On command line, under `/path/to/mybox`, lets build the project using `gradlew`
+```$ ./gradlew build```
+It should build ok
+
 * Then run
-    * $ ./gradlew run
-    * It will probably fail, since gradle doesn’t know which “main” to run — there could be many starting points in the project
-        * Error: Task 'run' not found in root project ‘mybox’
+```$ ./gradlew run```
+It will probably fail, since gradle doesn’t know which “main” to run — there could be many starting points in the project
+   * Error: Task 'run' not found in root project ‘mybox’
+
 * Lets add a plugin ‘application’ and specify the main class in build.gradle. The final build.gradle now looks like:
+```
 	// full build.gradle — updated
 	plugins {
 	    id 'java'
@@ -89,4 +94,4 @@ We’re gonna do Hello World!
 	}
 	group 'my.sandbox'
 	version '1.0-SNAPSHOT'
-
+```

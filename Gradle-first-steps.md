@@ -30,6 +30,7 @@ $ gradle init
 ### Option #2 (preferred) -- using _Intellij Idea_
 On Intellij Idea, things are then nicely set up for a noob
 * For one, it gradle is built-in — so don’t need to install gradle from the command line
+* Also starts off a minimal `build.gradle` for you
 
 _Lets get this working on Intellij Idea:_
 
@@ -41,15 +42,20 @@ We will create a new project:
     * Say `/path/to/mybox`
 * Provide GroupId (e.g. `my.sandbox`) <— my convention: company domain [dot] something
 * Provide artifactid (e.g. `mybox`) <- what you’re building
-* You get a project `mybox`
-    * which contains the file `build.gradle` in it
-* Add some fun plugins to `build.gradle`:
+* You get a project `mybox`, which contains the basic file `build.gradle` in it, which looks like:
+
+```
+group 'my.sandbox'
+version '1.0-SNAPSHOT'
+```
+* Now lets add some fun plugins to `build.gradle`:
 
 ```
 plugins { 
    id ‘java’ 
 }
 ```
+(that is, if you're going to use Java)
 
 * Now add `src / main / java` directories under the project (`mybox`) folder. So you’ll have the tree:
     * `mybox > src > main > java`

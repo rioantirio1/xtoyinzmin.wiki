@@ -1,3 +1,4 @@
+_A highly opinionated introduction to using Gradle_
 
 ### Situation:
 ```
@@ -17,7 +18,7 @@ Gradle is a build automation tool for multi-language development … Java, Pytho
 * Tom Gregory Tech channel: https://www.youtube.com/channel/UCxOVEOhPNXcJuyfVLhm_BfQ
 
 
-## Start - #1 Way
+## Start - One way 
 From the command line
 ```
 $ brew install gradle
@@ -25,16 +26,15 @@ $ cd /to/somewhere
 $ gradle init
 ```
 
-## Start - #2 Way (Preferred)
-Intellij Idea (things are then nicely set up for a noob)
-Contains built in gradle! — so don’t need to actually install gradle
+## Start - Another way (preferred if you are using _Intellij Idea_)
+On Intellij Idea, things are then nicely set up for a noob
+* For one, it gradle is built-in — so don’t need to install gradle from the command line
 
-****Here's how oyu get things going
+_Lets get this working on Intellij Idea:_
 
-On Intellij Idea:
+We will create a new project:
 
-New Project > [Check] Gradle > [Uncheck] Java
-
+* New Project > [Check] Gradle > [Uncheck] Java
 * Our project will be `mybox`
 * Specify a directory location, ending with our project name `mybox` (we always start clean — this will be an empty folder in the beginning)
     * Say `/path/to/mybox`

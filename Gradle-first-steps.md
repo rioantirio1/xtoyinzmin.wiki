@@ -1,9 +1,80 @@
 # Using Gradle
 
+
 ```
-X = You are a Newbie
-Y = You are building projects using Gradle
+X = Newbie
+Y = Building projects using Gradle
 Z = 30 min
 ```
 
+Gradle is a build automation tool for multi-language development … Java, Python, C++ or the language of your choice (although there is no need to build in Python!)
+
+* Build large or small projects
+* Uses language Groovy
+    * Uses closures (blocks of code that can be passed as variables and executed later)
+* Gradle: https://www.youtube.com/watch?v=ojx49J1JCd
+* Tom Gregory Tech channel: https://www.youtube.com/channel/UCxOVEOhPNXcJuyfVLhm_BfQ
+
+
+### Start - #1 Way: Command Line
+$ brew install gradle
+$ cd /to/somewhere
+$ gradle init
+
+
+### Start - #2 Way (Preferred): Intellij Idea (things are then nicely set up for a noob)
+Contains built in-gradle! — so don’t need to actually install gradle
+
+****On Intellij Idea:
+
+New Project > [Check] Gradle > [Uncheck] Java
+
+* Our project will be “mybox”
+* Specify a directory location, ending with our project name “mybox” (we always start clean — this will be an empty folder in the beginning)
+    * Say /path/to/mybox
+* Provide GroupId (e.g. “my.sandbox”) <— usually company domain [dot] something
+* Provide artifactid (e.g. “mybox”) <- what you’re building
+* You get a project “mybox”
+    * which contains ‘build.gradle’ in it
+* Add some fun plugins to build.gradle:
+    * plugins { id ‘java’ }
+* Now add src / main / java directories under the project (“mybox”) folder. So you’ll have the tree:
+    * mybox > src > main > java
+* Might as well add  src / main / resources — this is where you keep other stuff, like test data
+    * mybox > src > main > resources
+* This (above) is the standard project setup
+* Now you can add package, a class, etc, etc and get going with your project
+
+Project #1
+We’re gonna do Hello World!
+
+* Add a package (“my.sandbox”) under mybox > src > main > java
+* Add a class HelloWorld under my.sandbox. You should have:
+
+	package my.sandbox;
+
+	public class HelloWorld {
+	    public static void main(String[] args) {
+        	System.out.println("Hello World");
+	    }
+	}
+
+* On command line, under /path/to/mybox, lets build the project using “gradlew”
+    * $ ./gradlew build
+    * It should build ok
+* Then run
+    * $ ./gradlew run
+    * It will probably fail, since gradle doesn’t know which “main” to run — there could be many starting points in the project
+        * Error: Task 'run' not found in root project ‘mybox’
+* Lets add a plugin ‘application’ and specify the main class in build.gradle. The final build.gradle now looks like:
+	// full build.gradle — updated
+	plugins {
+	    id 'java'
+	    id 'application'
+	}
+	application {
+	    mainClass = 'my.sandbox.HelloWorld'
+	}
+	group 'my.sandbox'
+	version '1.0-SNAPSHOT'
 

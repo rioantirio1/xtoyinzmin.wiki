@@ -64,34 +64,38 @@ We’re gonna do Hello World!
 * Add a class `HelloWorld` under `my.sandbox`. You should now have:
 
 ```
-	package my.sandbox;
+package my.sandbox;
 
-	public class HelloWorld {
-	    public static void main(String[] args) {
-        	System.out.println("Hello World");
-	    }
-	}
+public class HelloWorld {
+    public static void main(String[] args) {
+        System.out.println("Hello World");
+    }
+}
 ```
 
 * On command line, under `/path/to/mybox`, lets build the project using `gradlew`
-```$ ./gradlew build```
+```
+$ ./gradlew build
+```
 It should build ok
 
 * Then run
-```$ ./gradlew run```
+```
+$ ./gradlew run
+```
 It will probably fail, since gradle doesn’t know which “main” to run — there could be many starting points in the project
    * Error: Task 'run' not found in root project ‘mybox’
 
 * Lets add a plugin ‘application’ and specify the main class in build.gradle. The final build.gradle now looks like:
 ```
-	// full build.gradle — updated
-	plugins {
-	    id 'java'
-	    id 'application'
-	}
-	application {
-	    mainClass = 'my.sandbox.HelloWorld'
-	}
-	group 'my.sandbox'
-	version '1.0-SNAPSHOT'
+// full build.gradle — updated
+plugins {
+   id 'java'
+   id 'application'
+}
+application {
+   mainClass = 'my.sandbox.HelloWorld'
+}
+group 'my.sandbox'
+version '1.0-SNAPSHOT'
 ```
